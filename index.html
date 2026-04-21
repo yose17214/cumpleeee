@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+
+<!-- 🔥 IMPORTANTE PARA CELULAR -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sorpresa 🎂</title>
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  color: white;
+  text-align: center;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  margin-top: 15vh;
+  padding: 10px;
+}
+
+/* Título adaptable */
+h1 {
+  font-size: 24px;
+}
+
+/* Botón principal */
+button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 10px;
+  background: #ff4b5c;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+#mensaje {
+  display: none;
+  margin-top: 20px;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+/* MARCO DE IMAGEN */
+.marco {
+  width: 95%;
+  max-width: 500px;
+  height: 220px;
+  margin: 20px auto;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 3px solid white;
+  box-shadow: 0 0 20px rgba(255,255,255,0.4);
+}
+
+.marco img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: black;
+}
+
+/* Globos */
+.balon {
+  position: absolute;
+  bottom: -100px;
+  width: 40px;
+  height: 50px;
+  border-radius: 50%;
+  animation: subir linear infinite;
+  pointer-events: none;
+}
+
+.balon::after {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 40px;
+  background: white;
+  left: 50%;
+  top: 50px;
+}
+
+/* Corazones */
+.corazon {
+  position: absolute;
+  bottom: -20px;
+  font-size: 20px;
+  animation: subir linear infinite;
+  pointer-events: none;
+}
+
+@keyframes subir {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-120vh); opacity: 0; }
+}
+
+/* BOTÓN CORAZÓN */
+.btn-corazon {
+  position: fixed;
+  bottom: 15px;
+  right: 15px;
+  background: #ff4b5c;
+  color: white;
+  font-size: 13px;
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 30px;
+  box-shadow: 0 0 15px rgba(255,75,92,0.7);
+  z-index: 9999;
+}
+
+/* 📱 Ajustes extra para pantallas pequeñas */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 20px;
+  }
+
+  #mensaje {
+    font-size: 16px;
+  }
+
+  .marco {
+    height: 180px;
+  }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+  <h1>🎁 Un regalo para tiiiii :))...</h1>
+  <button onclick="sorpresa()">Abrir sorpresa</button>
+
+  <div id="mensaje">
+    <p>
+      🎉 FELIZ CUMPLEAÑOS 🎉 
+      TE AMOOOOO MUCHOOOOOO ❤️ 
+      GUAPISIMOOOOOOO 💖✨ 
+      PRECIOSOOOOOOO 💖✨ 
+      LINDOOOOOOO 💖✨ 
+      AHHH TE AMOOOOOOO 💖✨
+    </p>
+
+    <div class="marco">
+      <img src="G1.jpeg">
+    </div>
+  </div>
+</div>
+
+<a href="index1.html" class="btn-corazon">presiona ❤️</a>
+
+<script>
+function sorpresa() {
+  document.getElementById("mensaje").style.display = "block";
+
+  for (let i = 0; i < 20; i++) {
+    let balon = document.createElement("div");
+    balon.className = "balon";
+    balon.style.left = Math.random() * 100 + "vw";
+    balon.style.background = getColor();
+    balon.style.animationDuration = (4 + Math.random() * 4) + "s";
+    document.body.appendChild(balon);
+  }
+
+  for (let i = 0; i < 30; i++) {
+    let corazon = document.createElement("div");
+    corazon.className = "corazon";
+    corazon.innerHTML = "❤️";
+    corazon.style.left = Math.random() * 100 + "vw";
+    corazon.style.animationDuration = (3 + Math.random() * 3) + "s";
+    document.body.appendChild(corazon);
+  }
+}
+
+function getColor() {
+  let colores = ["red", "blue", "yellow", "green", "pink", "purple", "orange"];
+  return colores[Math.floor(Math.random() * colores.length)];
+}
+</script>
+
+</body>
+</html>

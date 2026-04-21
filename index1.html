@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Carta 💌</title>
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+/* Pergamino */
+.pergamino {
+  background: #f5e6c8;
+  color: #5a3e1b;
+  width: 90%;
+  max-width: 500px;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 0 25px rgba(0,0,0,0.8);
+  text-align: center;
+  z-index: 2;
+}
+
+/* Texto adaptable */
+.pergamino p {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Imagen */
+.marco {
+  width: 100%;
+  max-width: 300px;
+  height: 200px;
+  margin: 15px auto;
+  border-radius: 15px;
+  overflow: hidden;
+  border: 2px solid #5a3e1b;
+}
+
+.marco img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: black;
+}
+
+/* Botón */
+button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #ff4b5c;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* MUAK */
+.muak {
+  position: absolute;
+  color: red;
+  font-size: 20px;
+  animation: subir 3s linear forwards;
+}
+
+/* Fuegos artificiales */
+.fuego {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: explotar 1s ease-out forwards;
+}
+
+@keyframes subir {
+  0% { transform: translateY(0) scale(0.5); opacity: 1; }
+  100% { transform: translateY(-150vh) scale(1.5); opacity: 0; }
+}
+
+@keyframes explotar {
+  0% { transform: scale(0); opacity: 1; }
+  100% { transform: scale(6); opacity: 0; }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="pergamino">
+  <h2>💌 Para tiiiiii</h2>
+
+  <p>
+    Feliz cumpleaños presioso💖✨ amm en realidad esto es para que tegas besitos infinitos.
+    Y y y y que sepas que te quiero y amo mucho y que eres una persona muy especial para mi, siempre te digo que estoy para ti y que te deseo lo mejor, mañana y siempre. 🎉🎂
+    <br><br>
+    TE AMOOOOO MUCHOOOO GUAPOOOOOOOO!!!! 💖✨
+  </p>
+
+  <!-- IMAGEN -->
+  <div class="marco">
+    <img src="B1.jpg">
+  </div>
+
+  <button onclick="besito()">💋 BESITO</button>
+</div>
+
+<script>
+function besito() {
+
+  // MUAK
+  for (let i = 0; i < 15; i++) {
+    let muak = document.createElement("div");
+    muak.className = "muak";
+    muak.innerHTML = "MUAK ❤️";
+
+    muak.style.left = Math.random() * 100 + "vw";
+    muak.style.bottom = "0px";
+    muak.style.fontSize = (15 + Math.random() * 20) + "px";
+    muak.style.animationDuration = (2 + Math.random() * 2) + "s";
+
+    document.body.appendChild(muak);
+
+    setTimeout(() => {
+      muak.remove();
+    }, 3000);
+  }
+
+  // Fuegos artificiales
+  for (let i = 0; i < 30; i++) {
+    let fuego = document.createElement("div");
+    fuego.className = "fuego";
+
+    fuego.style.left = Math.random() * 100 + "vw";
+    fuego.style.top = Math.random() * 100 + "vh";
+    fuego.style.background = getColor();
+
+    document.body.appendChild(fuego);
+
+    setTimeout(() => {
+      fuego.remove();
+    }, 1000);
+  }
+}
+
+function getColor() {
+  let colores = ["red", "yellow", "blue", "green", "pink", "orange", "purple"];
+  return colores[Math.floor(Math.random() * colores.length)];
+}
+</script>
+
+</body>
+</html>
